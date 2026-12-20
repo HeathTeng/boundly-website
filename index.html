@@ -167,10 +167,10 @@
   section { padding: 84px 0 0; }
   .section-head { margin-bottom: 32px; }
   .section-head h2 {
-    font-weight: 700;
-    font-size: clamp(24px, 3.2vw, 32px);
+    font-weight: 800;
+    font-size: clamp(28px, 4.2vw, 44px);
     color: var(--ink);
-    line-height: 1.35;
+    line-height: 1.2;
     letter-spacing: .01em;
   }
   .section-head p {
@@ -181,8 +181,8 @@
   }
   .eyebrow {
     display: inline-block;
-    font-size: 12.5px;
-    letter-spacing: .18em;
+    font-size: 13px;
+    letter-spacing: .04em;
     color: #226f51;
     background: var(--accent-soft);
     border-radius: 999px;
@@ -422,24 +422,43 @@
   /* ============ Bridgeboard features ============ */
   .bb-features {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: 16px;
+    align-items: stretch;
   }
-  .bb-feature { padding: 26px 26px 24px; }
-  .bb-feature .icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    display: flex;
+  /* lead card: the five-colour deadlines, shown working */
+  .bb-star { padding: 34px 34px 28px; display: flex; flex-direction: column; }
+  .bb-star h3 { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.25; font-weight: 800; color: var(--ink); }
+  .bb-star > p { margin-top: 10px; font-size: 15.5px; line-height: 1.8; }
+  .mini { margin-top: 22px; display: grid; gap: 8px; list-style: none; }
+  .mini li {
+    display: grid;
+    grid-template-columns: 6em minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: center;
-    margin-bottom: 14px;
+    gap: 12px;
+    background: rgba(255, 255, 255, .72);
+    border-radius: var(--r-row);
+    padding: 11px 14px;
+    font-size: 14.5px;
   }
-  .bb-feature .icon svg { width: 22px; height: 22px; }
-  .bb-feature h3 { font-size: 17.5px; font-weight: 700; color: var(--ink); }
-  .bb-feature p { margin-top: 8px; font-size: 14.5px; line-height: 1.8; }
+  .mini .cap { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; text-align: center; white-space: nowrap; }
+  .mini b { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mini small { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .mini-note { margin-top: auto; padding-top: 14px; font-size: 13px; color: var(--muted); }
+  /* the other five: one quiet list, icon beside the title */
+  .bb-more { padding: 6px 30px; }
+  .bb-more .f {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 4px 14px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .bb-more .f:first-child { border-top: 0; }
+  .bb-more svg { width: 22px; height: 22px; color: var(--accent); margin-top: 2px; grid-row: span 2; }
+  .bb-more h3 { font-size: 16.5px; font-weight: 700; color: var(--ink); }
+  .bb-more p { font-size: 14.5px; line-height: 1.75; }
+  .bb-more .bars { grid-column: 2; max-width: 260px; margin-top: 8px; }
   .bb-colors { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .bb-colors span { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; }
   .c-red { color: #b44238; background: #fbe6e3; }
@@ -465,18 +484,13 @@
   }
   .step { padding: 26px; }
   .step .num {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 14px;
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 12px;
   }
-  .step h3 { font-size: 17px; font-weight: 700; color: var(--ink); }
+  .step h3 { font-size: 21px; font-weight: 700; color: var(--ink); }
   .step p { margin-top: 8px; font-size: 14.5px; line-height: 1.8; }
   .step .warn {
     margin-top: 14px;
@@ -540,8 +554,7 @@
   }
   .made-by .pill {
     display: inline-block;
-    font-size: 13px;
-    letter-spacing: .1em;
+    font-size: 14px;
     color: var(--muted);
     padding: 6px 18px;
     border-radius: 999px;
@@ -549,18 +562,19 @@
 
   /* ============ Boundly hero ============ */
   .hero { padding-top: 48px; }
-  .hero-card { padding: 56px 52px 52px; }
+  .hero-card { padding: 72px 60px 64px; }
+  .hero .eyebrow { background: none; padding: 0; letter-spacing: .02em; font-size: 15px; color: var(--muted); margin-bottom: 18px; }
   .hero h1 {
-    font-weight: 700;
-    font-size: clamp(32px, 5.2vw, 54px);
-    line-height: 1.3;
+    font-weight: 800;
+    font-size: clamp(40px, 7.4vw, 88px);
+    line-height: 1.12;
     color: var(--ink);
     letter-spacing: .01em;
   }
   .hero .mission {
-    margin-top: 22px;
+    margin-top: 26px;
     max-width: 34em;
-    font-size: 17px;
+    font-size: 19px;
     color: var(--body);
   }
   /* 抵达线 · the arrival line: a line that travels, then arrives at a point */
@@ -587,7 +601,7 @@
     gap: 12px 16px;
     flex-wrap: wrap;
   }
-  .product-name { font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .product-name { font-size: clamp(32px, 4.4vw, 48px); font-weight: 700; color: var(--ink); line-height: 1.2; }
   .badge {
     font-size: 12px;
     letter-spacing: .06em;
@@ -598,7 +612,7 @@
   .badge-building { color: var(--accent); background: var(--accent-soft); }
   .badge-road { color: var(--muted); border: 1px solid var(--line); }
   .badge-live { color: #fff; background: var(--accent); }
-  .product-dim { font-size: 13px; letter-spacing: .12em; color: var(--muted); }
+  .product-dim { font-size: 14px; letter-spacing: .02em; color: var(--muted); }
   .product-tagline {
     margin-top: 18px;
     font-size: 17px;
@@ -613,13 +627,11 @@
     gap: 14px;
   }
   .concept {
-    background: rgba(255, 255, 255, .55);
-    border: 1px solid var(--line);
-    border-radius: var(--r-row);
-    padding: 20px 20px 18px;
+    border-top: 1px solid var(--line);
+    padding: 22px 4px 0;
   }
   .concept .concept-line { width: 26px; height: 4px; border-radius: 999px; background: var(--brand); margin-bottom: 14px; }
-  .concept h3 { font-size: 16.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+  .concept h3 { font-size: 19px; font-weight: 700; color: var(--ink); line-height: 1.5; }
   .concept .concept-en { font-size: 12.5px; letter-spacing: .06em; color: var(--muted); margin-top: 2px; }
   .concept p { margin-top: 10px; font-size: 14.5px; line-height: 1.8; }
   .proto-row {
@@ -661,23 +673,32 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
   }
-  .boundary { padding: 28px 30px; }
-  .boundary h3 { font-weight: 700; font-size: 19px; color: var(--ink); }
+  .boundary { padding: 32px 34px; }
+  .boundary h3 { font-weight: 800; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; color: var(--ink); }
   .boundary .b-en { font-size: 12.5px; letter-spacing: .06em; color: var(--muted); margin-top: 2px; }
   .boundary p { margin-top: 10px; font-size: 14.5px; line-height: 1.85; }
 
   /* ============ Door quote ============ */
   .door { text-align: center; padding: 110px 0 20px; }
   .door blockquote {
-    font-size: clamp(24px, 4vw, 36px);
-    font-weight: 700;
+    font-size: clamp(34px, 6.4vw, 72px);
+    font-weight: 800;
     color: var(--ink);
-    line-height: 1.5;
+    line-height: 1.2;
   }
   .door .door-sub { margin-top: 12px; font-size: 16px; color: var(--muted); font-style: italic; }
 
   /* ============ Subscribe ============ */
-  .subscribe-box { max-width: 680px; padding: 36px 40px; }
+  .subscribe-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 24px 48px;
+    align-items: center;
+    padding: 40px 44px;
+  }
+  .subscribe-box .section-head h2 { font-size: clamp(28px, 3.4vw, 38px); }
+  .subscribe-box .subscribe-form { margin-top: 0; }
+  .subscribe-box .form-done { grid-column: 1 / -1; }
   .subscribe-form {
     display: flex;
     gap: 10px;
@@ -789,7 +810,7 @@
   /* ============ Responsive ============ */
   @media (max-width: 1000px) {
     .bb-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-    .bb-features { grid-template-columns: repeat(2, 1fr); }
+    .bb-features { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 860px) {
     .top-nav { display: none; }
@@ -803,12 +824,16 @@
     .bb-download { width: 100%; justify-content: center; }
     .bb-secondary { width: 100%; text-align: center; }
     .bb-features, .steps, .concepts, .boundaries { grid-template-columns: 1fr; }
+    .bb-star { padding: 28px 22px 24px; }
+    .bb-more { padding: 4px 22px; }
+    .mini li { grid-template-columns: auto minmax(0, 1fr); }
+    .mini small { grid-column: 2; }
     .faq, .privacy-fold { padding-left: 18px; padding-right: 18px; }
     .hero-card { padding: 34px 22px; }
     .product-card { padding: 28px 22px; }
     .boundary { padding: 24px 22px; }
     .road-item .badge { margin-left: 0; }
-    .subscribe-box { padding: 28px 22px; }
+    .subscribe-box { padding: 28px 22px; grid-template-columns: minmax(0, 1fr); }
     .subscribe-form button { flex: 1 1 100%; }
     .door { padding-top: 84px; }
     .bp-card { padding: 28px 20px 24px; }
@@ -962,61 +987,48 @@
         </p>
       </div>
       <div class="bb-features reveal">
-        <div class="bb-feature glass">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+        <div class="bb-star glass">
           <h3><span class="zh">五种颜色的截止提醒</span><span class="en">Deadlines in five colours</span></h3>
           <p>
             <span class="zh">所有课程的作业按颜色排好，一眼看出哪个最急。每项旁边有「在 Blackboard 打开 ↗」，点一下直接到作业页。</span>
             <span class="en">Every assignment from every course, sorted by colour so the urgent one stands out. "在 Blackboard 打开 ↗" next to each one takes you straight there.</span>
           </p>
-          <div class="bb-colors" aria-hidden="true">
-            <span class="c-red"><span class="zh">逾期</span><span class="en">Overdue</span></span>
-            <span class="c-orange"><span class="zh">临期</span><span class="en">Due soon</span></span>
-            <span class="c-blue"><span class="zh">刚开放</span><span class="en">Just opened</span></span>
-            <span class="c-yellow"><span class="zh">还有时间</span><span class="en">Time left</span></span>
-            <span class="c-green"><span class="zh">已完成</span><span class="en">Done</span></span>
+          <ul class="mini" aria-label="示例 / Example">
+            <li><span class="cap c-red"><span class="zh">逾期</span><span class="en">Overdue</span></span><b>Reading Response 4 <span class="zh">· 市场营销</span><span class="en">· Marketing</span></b><small><span class="zh">昨天 23:59</span><span class="en">Yesterday 23:59</span></small></li>
+            <li><span class="cap c-orange"><span class="zh">临期</span><span class="en">Due soon</span></span><b>Group Report Draft <span class="zh">· 商业分析</span><span class="en">· Business Analytics</span></b><small><span class="zh">今天 18:00</span><span class="en">Today 18:00</span></small></li>
+            <li><span class="cap c-blue"><span class="zh">刚开放</span><span class="en">Just opened</span></span><b>Weekly Quiz 7 <span class="zh">· 统计学</span><span class="en">· Statistics</span></b><small><span class="zh">3 天后</span><span class="en">In 3 days</span></small></li>
+            <li><span class="cap c-yellow"><span class="zh">还有时间</span><span class="en">Time left</span></span><b>Final Essay Plan <span class="zh">· 管理学</span><span class="en">· Management</span></b><small><span class="zh">12 天后</span><span class="en">In 12 days</span></small></li>
+            <li><span class="cap c-green"><span class="zh">已完成</span><span class="en">Done</span></span><b>Lab 3 Submission <span class="zh">· 数据科学</span><span class="en">· Data Science</span></b><small><span class="zh">已提交</span><span class="en">Submitted</span></small></li>
+          </ul>
+          <p class="mini-note"><span class="zh">示例数据，不是真实课程。</span><span class="en">Example data, not real courses.</span></p>
+        </div>
+        <div class="bb-more glass">
+          <div class="f">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
+            <h3><span class="zh">课程文件一键下载</span><span class="en">Course files in one click</span></h3>
+            <p><span class="zh">勾选课程，选一个文件夹（U 盘也行），课件按课程自动整理好。已经下过的会跳过，还能导出给 AI 用的文字版。</span><span class="en">Tick the courses, pick a folder (a USB drive works too) and the files arrive sorted by course. Files you already have are skipped, and you can export a text copy for AI tools.</span></p>
           </div>
-        </div>
-        <div class="bb-feature glass">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></div>
-          <h3><span class="zh">课程文件一键下载</span><span class="en">Course files in one click</span></h3>
-          <p>
-            <span class="zh">勾选课程，选一个文件夹（U 盘也行），课件按课程自动整理好。已经下过的会跳过，还能导出给 AI 用的文字版。</span>
-            <span class="en">Tick the courses, pick a folder (a USB drive works too) and the files arrive sorted by course. Files you already have are skipped, and you can export a text copy for AI tools.</span>
-          </p>
-        </div>
-        <div class="bb-feature glass">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></div>
-          <h3><span class="zh">快到期时提醒到手机</span><span class="en">Alerts on your phone</span></h3>
-          <p>
-            <span class="zh">iPhone 用 Bark，安卓用 ntfy。默认关闭，你自己打开、测试成功后才会发。也可以导出到手机日历，电脑关机时也会提醒。</span>
-            <span class="en">Bark on iPhone, ntfy on Android. Off by default; it only sends after you switch it on and a test reaches your phone. You can also export deadlines to your phone’s calendar.</span>
-          </p>
-        </div>
-        <div class="bb-feature glass">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.5 12.3l2.4 2.4 4.8-5"/></svg></div>
-          <h3><span class="zh">清单</span><span class="en">Checklist</span></h3>
-          <p>
-            <span class="zh">作业自动进清单，交了自动打勾。也能加自己的待办，改时间、删掉都很方便，用起来像手机上的提醒事项。</span>
-            <span class="en">Assignments join your checklist and tick themselves when submitted. Add your own to-dos too; it works like the Reminders app on your phone.</span>
-          </p>
-        </div>
-        <div class="bb-feature glass">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/></svg></div>
-          <h3><span class="zh">课程消息和公告</span><span class="en">Messages and announcements</span></h3>
-          <p>
-            <span class="zh">老师和同学发的课程消息、各门课的公告集中在一处，未读的会标出来，不会漏看。</span>
-            <span class="en">Course messages and announcements from every course in one place, with unread ones marked so nothing slips by.</span>
-          </p>
-        </div>
-        <div class="bb-feature glass">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5V13M12 19.5V5.5M19 19.5V9.5"/></svg></div>
-          <h3><span class="zh">成绩</span><span class="en">Grades</span></h3>
-          <p>
-            <span class="zh">每门课的成绩用绿色进度条显示，平均分和等待评分的项目一眼看清。以前学期的课程自动收进「往期课程」。</span>
-            <span class="en">Grades for each course as green bars, with averages and items still waiting to be marked. Earlier terms fold away by themselves.</span>
-          </p>
-          <div class="bars" aria-hidden="true"><span><i style="width:80%"></i></span><span><i style="width:75%"></i></span><span><i style="width:62%"></i></span></div>
+          <div class="f">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+            <h3><span class="zh">快到期时提醒到手机</span><span class="en">Alerts on your phone</span></h3>
+            <p><span class="zh">iPhone 用 Bark，安卓用 ntfy。默认关闭，你自己打开、测试成功后才会发。也可以导出到手机日历，电脑关机时也会提醒。</span><span class="en">Bark on iPhone, ntfy on Android. Off by default; it only sends after you switch it on and a test reaches your phone. You can also export deadlines to your phone’s calendar.</span></p>
+          </div>
+          <div class="f">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.5 12.3l2.4 2.4 4.8-5"/></svg>
+            <h3><span class="zh">清单</span><span class="en">Checklist</span></h3>
+            <p><span class="zh">作业自动进清单，交了自动打勾。也能加自己的待办，改时间、删掉都很方便，用起来像手机上的提醒事项。</span><span class="en">Assignments join your checklist and tick themselves when submitted. Add your own to-dos too; it works like the Reminders app on your phone.</span></p>
+          </div>
+          <div class="f">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/></svg>
+            <h3><span class="zh">课程消息和公告</span><span class="en">Messages and announcements</span></h3>
+            <p><span class="zh">老师和同学发的课程消息、各门课的公告集中在一处，未读的会标出来，不会漏看。</span><span class="en">Course messages and announcements from every course in one place, with unread ones marked so nothing slips by.</span></p>
+          </div>
+          <div class="f">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5V13M12 19.5V5.5M19 19.5V9.5"/></svg>
+            <h3><span class="zh">成绩</span><span class="en">Grades</span></h3>
+            <p><span class="zh">每门课的成绩用绿色进度条显示，平均分和等待评分的项目一眼看清。以前学期的课程自动收进「往期课程」。</span><span class="en">Grades for each course as green bars, with averages and items still waiting to be marked. Earlier terms fold away by themselves.</span></p>
+            <div class="bars" aria-hidden="true"><span><i style="width:80%"></i></span><span><i style="width:75%"></i></span><span><i style="width:62%"></i></span></div>
+          </div>
         </div>
       </div>
       <p class="bb-fit reveal">
